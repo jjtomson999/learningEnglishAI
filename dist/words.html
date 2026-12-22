@@ -1,0 +1,65 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>単語チェック｜精読室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#162f3c;font:16px/1.65 system-ui,sans-serif}header,.line,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{background:#122e3b;padding:16px 5%;color:#fff}a{color:inherit;text-decoration:none}header>a{font:bold 23px serif;letter-spacing:3px}header b{background:#d6f5ea;color:#12483e;border-radius:7px;padding:6px 14px}main{width:min(92%,760px);margin:26px auto}h1{font-size:25px;margin:0}small,#saved,footer{font-size:14px;color:#506977}button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #bfced3;border-radius:9px;padding:10px 16px;font-weight:600}button:hover:not(:disabled){border-color:#006d64;background:#e5f6f1;color:#105447}nav{justify-content:start;margin:16px 0;gap:7px}nav button{padding:7px 14px;font-size:15px}button.active,.primary{background:#006e64;color:white;border-color:#006e64}article{background:#fff;padding:clamp(16px,4vw,32px);border:1px solid #dbe4e4;border-radius:14px;box-shadow:0 5px 17px #18334207}progress{width:100%;height:7px;display:block;margin:12px 0 22px;accent-color:#008374}h2{font-size:clamp(22px,4vw,30px);margin:10px 0 18px}p{margin:8px 0}.en{font:21px/1.55 Georgia,serif}.en b{color:#00675d;background:#dcf5ea;padding:1px 3px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}#choices button{text-align:left;display:flex;gap:12px;align-items:center;min-height:62px}#choices span{font:14px system-ui;color:#516670;border:1px solid #c7d6d6;padding:2px 7px;border-radius:5px}.yes{background:#e7f7f1;border-color:#1a8b75;color:#006650}.no{background:#fff2ed;border-color:#ca7152;color:#a23c16}.detail{border-top:1px solid #dae3e3;padding-top:16px}.forms{background:#f1f7f6;padding:12px 16px;margin:12px 0;border-radius:8px}.forms div{flex:1;min-width:100px}.forms b{display:block}.wrong{color:#a23c16}.right{color:#006e64}summary{cursor:pointer;color:#14695e}footer{margin:18px 0}footer button{font-size:14px;padding:6px 10px}#next{min-width:130px}button:focus-visible{outline:3px solid #dfac37} @media(max-width:540px){#choices{grid-template-columns:1fr;gap:7px}#choices button{min-height:46px;padding:8px 12px}header{font-size:14px}header b{padding:5px 8px}.en{font-size:19px}main{margin:16px auto}nav button{font-size:14px;padding:7px 10px}.forms div{min-width:78px}h1{font-size:22px}}
+</style>
+<header><a href="./">精読室</a><div class=line><a href="./">大学別読解</a><b>単語チェック</b><a href="lesson.html" style="color:white;text-decoration:none;padding:5px 10px;border:1px solid #91bbb7;border-radius:7px">基礎文法講座</a><a href="other.html" style="color:white;text-decoration:none;padding:5px 12px;border:1px solid #91bbb7;border-radius:7px">AI</a></div></header>
+<main><div class=line><h1>単語チェック</h1><small id=counts></small></div>
+<nav id=menu></nav><article id=card></article><footer><span id=saved></span><button id=clear>単語の記録をリセット</button></footer></main>
+<script src="words.js?v=150"></script><script>
+const el=id=>document.getElementById(id),key='seido:words:1',modes=['すべて','2級＋','意味の罠','間違い復習','追加'],all=words.map((_,i)=>i)
+const standard=all.filter(i=>!words[i].note),traps=all.filter(i=>words[i].note)
+const order=standard.flatMap((id,n)=>[1,3,5].includes(n%7)?[id,traps[Math.floor(n/7)*3+(n%7-1)/2]]:[id])
+const added=order.filter(i=>i>=50)
+const fresh=()=>({size:words.length,history:{},mode:0,queue:order.slice(),pos:0})
+let state
+try{state=JSON.parse(localStorage.getItem(key))}catch{}
+if(!state?.queue)state=fresh()
+if((state.size??50)<words.length){
+ const start=state.size??50
+ if(state.mode!==3)state.queue.push(...pool(state.mode).filter(i=>i>=start&&!state.history[i]&&!state.queue.includes(i)))
+ state.size=words.length
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));el('saved').textContent='このブラウザに自動保存済み'}catch{el('saved').textContent='保存できません。画面を閉じると記録が失われます。'}}
+function wrong(){return all.filter(i=>state.history[i]?.correct===false)}
+function pool(m){return m===3?wrong():m===1?standard:m===2?traps:m===4?added:order}
+function openMode(m,again=false){
+if(!again && m===state.mode && state.queue[state.pos]!=null)return;let list=pool(m)
+state.mode=m;state.pos=0;state.queue=again||m===3?list.slice():list.filter(i=>!state.history[i]);state.pick=null;state.opts=null;render()
+}
+function choose(n){
+let id=state.queue[state.pos],w=words[id]
+if(!w||state.pick!=null)return
+state.pick=n;let correct=state.opts[n]===(w.note?w.meaning:w.word)
+state.history[id]={correct,count:(state.history[id]?.count||0)+1};render()
+if(innerWidth<600)el('result').scrollIntoView({block:'start'})
+}
+function next(){state.pick=null;state.opts=null;state.pos++;render();scrollTo(0,0)}
+function marked(w){return w.en.replace(new RegExp('\\b'+w.target+'\\b','i'),'<b>$&</b>')}
+function render(){
+let done=Object.values(state.history),miss=wrong().length,m=state.mode,w=words[state.queue[state.pos]]
+el('counts').textContent='解答済み '+done.length+' / '+words.length+'　正解 '+(done.length-miss)+' 問'
+el('menu').innerHTML=modes.map((t,i)=>'<button class="'+(m===i?'active':'')+'" onclick="openMode('+i+')">'+t+' '+[all.length,standard.length,traps.length,miss,added.length+'問'][i]+'</button>').join('')
+let card=el('card')
+if(!w){card.innerHTML='<h2>'+(state.queue.length?'お疲れさまでした！':m===3?'復習する単語はありません':'このコースは解答済みです')+'</h2><p>全150問のうち、直近の正解は '+(done.length-miss)+' 問です。</p><div class=line>'+(miss?'<button class=primary onclick="openMode(3)">間違いを復習する</button>':'')+'<button onclick="openMode('+(m===3?0:m)+',true)">最初から解く</button></div>';save();return}
+let answer=w.note?w.meaning:w.word
+if(!state.opts){let choices=[...w.options,answer];for(let j=3;j>0;j--){let k=Math.floor(Math.random()*(j+1));[choices[j],choices[k]]=[choices[k],choices[j]]}state.opts=choices}
+let picked=state.pick!=null,selected=state.opts[state.pick],right=answer===selected
+let html='<div class=line><strong class=right>'+(w.note?'文脈で選ぶ':'2級＋　和訳から選ぶ')+'</strong><small>'+(state.pos+1)+' / '+state.queue.length+'</small></div><progress value="'+(state.pos+Number(picked))+'" max="'+state.queue.length+'"></progress>'
+html+=w.note?'<small>強調された語の、この文での意味は？</small>'+(w.context?'<p class=en>'+w.context+'</p>':'')+'<p class=en>'+marked(w)+'</p>':'<small>日本語に合う英単語・表現は？</small><h2>'+w.meaning+'</h2>'
+html+='<div id=choices>'+state.opts.map((x,n)=>'<button '+(picked?'disabled':'')+' class="'+(!picked?'':x===answer?'yes':x===selected?'no':'')+'" onclick="choose('+n+')"><span>'+(n+1)+'</span>'+x+'</button>').join('')+'</div>'
+if(picked){
+let other=words.find(t=>t.word===selected),verb=!!w.pp
+html+='<div class=detail id=result aria-live=polite><div class=line><strong class="'+(right?'right':'wrong')+'">'+(right?'正解！':'不正解')+'</strong><button id=next class=primary onclick="next()">'+(state.pos+1===state.queue.length?'結果を見る':'次の問題')+'</button></div><p><b>'+w.word+'</b>　<small>'+(verb?'動詞':w.past)+'</small>　'+w.meaning+'</p>'
+if(!right)html+='<p class=wrong>選んだ答え　'+selected+(w.note?'（この文では別の意味）':' ＝ '+other.meaning)+'</p>'
+if(w.note)html+='<p>'+w.note+'</p>'
+if(verb)html+='<div class=forms>'+(w.irregular||['draw up','draw','leave','leave out','bring together','put down'].includes(w.word)?'<strong class=right>不規則変化</strong>':'')+'<div class=line>'+['原形','過去形','過去分詞'].map((t,i)=>'<div><small>'+t+'</small><b>'+[w.word,w.past,w.pp][i]+'</b></div>').join('')+'</div><small>現在完了　have / has + '+w.pp+'</small></div>'
+html+='<p class=en>'+marked(w)+'</p><p>'+w.ja+'</p><small>'+(w.source==='単語チェック用例文'?'':'読解での用例　')+w.source+'</small>'
+if(!w.note)html+='<details><summary>ほかの選択肢の意味</summary>'+w.options.map(x=>'<p>'+x+'　'+words.find(t=>t.word===x).meaning+'</p>').join('')+'</details>'
+html+='</div>'
+}else html+='<small>数字キー 1〜4 でも解答できます。</small>'
+card.innerHTML=html;save()
+}
+el('clear').onclick=()=>{if(confirm('単語150問の解答と復習記録を消します。読解の記録は残ります。')){state=fresh();render()}}
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-4]$/.test(e.key))choose(+e.key-1);else if(e.key==='Enter'&&el('next')&&document.activeElement===document.body)next()})
+render()
+</script></html>

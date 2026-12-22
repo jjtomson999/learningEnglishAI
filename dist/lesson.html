@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基礎文法講座｜仮定法過去｜精読室</title>
+<style>
+body{margin:0;color:#122e3b;background:#f5f8f6;font:16px/1.75 system-ui,sans-serif}
+header,nav,.chapters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#122e3b;color:white;justify-content:space-between;padding:16px 5%}
+header a{color:inherit;text-decoration:none}
+header>a{font:bold 23px serif;letter-spacing:3px}
+nav{font-size:14px}
+nav b{padding:4px 10px;background:#d6f5ea;color:#12483e;border-radius:7px}
+main{width:min(92%,920px);margin:28px auto 64px}
+strong{color:#006e64}
+h1{font-size:clamp(21px,4vw,32px);line-height:1.45;margin:5px 0 18px}
+video{display:block;border-radius:14px;width:100%;aspect-ratio:16/9;background:#132638}
+button,details{background:white;border:1px solid #c8d9d4;color:inherit;border-radius:10px;cursor:pointer}
+button{padding:8px 12px;font:inherit;font-size:14px}
+button:hover{background:#ddf4ec}
+.chapters{margin:15px 0;gap:8px}
+details{padding:14px 20px;margin-bottom:16px}summary{font-weight:bold}
+p[lang]{font:22px/1.5 Georgia,serif;margin-bottom:0}
+small{color:#51686d}
+.series{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.series a,.next{border-radius:8px;background:white;color:#135e58;text-decoration:none;padding:6px 12px;font-size:14px;border:1px solid #c8d9d4}
+.series a[aria-current],.series a:hover,.next:hover{background:#006e64;color:white}
+.next{display:block;margin:10px 0 18px;width:fit-content}
+</style>
+<header><a href="./">精読室</a><nav><a href="./">大学別読解</a><a href="words.html">単語チェック</a><b>基礎文法講座</b><a href="other.html">AI</a></nav></header>
+<main><nav class="series" aria-label="仮定法の講座"><a href="lesson.html" aria-current="page">01　現在の想像</a><a href="lesson2.html">02　過去の後悔</a><a href="lesson3.html">03　未来の仮定</a><a href="lesson4.html">04　It’s time</a><a href="lesson5.html">05　仮定法現在</a></nav><strong>基礎文法講座　01　仮定法過去</strong>
+<h1>今の話なのに、どうして過去形？</h1>
+<video controls playsinline preload="metadata" poster="cover.jpg" src="lesson.mp4" aria-label="ねこの英語教室　仮定法過去"><track kind="captions" src="lesson.vtt" srclang="ja" label="日本語（全文）"></video>
+<div class="chapters"><button data-time="0">0:00　もし翼があったら</button><button data-time="16.38">0:16　現実から一歩離れる</button><button data-time="38.98">0:39　パン屋さんで一問</button></div>
+<details><summary>板書を復習する</summary>
+<p lang="en">If I <strong>had</strong> wings, I <strong>would fly</strong> to the bakery.</p>
+もし翼があったら、パン屋さんまで飛んでいくのに。
+<p>今、猫に翼はありません。ここでの <b>had</b> は「昔は翼があった」という意味ではありません。今の現実と違うことを想像しているので、have を過去形にします。想像の中でどうするかは、<b>would ＋ 動詞の原形</b> で表します。</p>
+<p lang="en">If I <strong>had</strong> money, I <strong>would buy</strong> bread.</p>
+もし今お金があったら、パンを買うのに。
+</details>
+<a class="next" href="lesson2.html">次の講座　過去の後悔 →</a><small>音声　VOICEVOX：四国めたん　／　英文読み上げ　Flite（SLT）</small></main>
+<script>
+const player=document.querySelector('video')
+document.querySelectorAll('[data-time]').forEach(btn=>btn.onclick=()=>{player.currentTime=Number(btn.dataset.time);player.play()})
+</script></html>
