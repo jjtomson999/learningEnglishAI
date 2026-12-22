@@ -14,7 +14,10 @@ function score(u,a){return u.qs.reduce((t,q,j)=>t+Number(a[j]===q.answer),0)}
 function home(level){
  const complete=units.filter(u=>read(u).history.length).length
  $('app').innerHTML=`<div class="row"><div><div class="subject">AI</div><h1>${course.name}</h1></div><div class="progress"><small>学習済み　${complete} / ${units.length} 題</small><progress max="20" value="${complete}"></progress></div></div>
- <div class="sub">1題につき英文1本と4択5問。採点後に要旨・全文和訳・文法解説を読めます。</div>
+ <a class="filmLink" href="ai-course.html"><img src="ai01.jpg" alt=""><div><small>AI基礎講座　全11回・各約1分</small><h2>AIとは何か？　人間とどう違う？</h2>数当てゲームから、AIが数学の証明に挑む仕組みまで。<b>授業を見る →</b></div></a>
+ <a href="ai-course.html#11">第11回　AIに「短くして」と頼んだら、オチが消えた →</a>
+ <a class="filmLink" href="standard.html" style="background:#173449"><img src="math01.jpg?v=2" alt=""><div><small>AI標準講座　全10回・日本語動画</small><h2>数学で読み解くAI</h2>理系大学１年程度。連立方程式・階数から、数学の探索・証明・評価へ。<b>標準講座を見る →</b></div></a>
+ <h2>英文読解</h2><div class="sub">1題につき英文1本と4択5問。採点後に要旨・全文和訳・文法解説を読めます。</div>
  <div class="levels">${course.levels.map((l,n)=>`<a class="${level===n+1?'level':'soon'}" href="#level${n+1}">Level ${n+1}　${l.length}題</a>`).join('')}</div>
  ${level===1?intro():''}
  <h2>${['身近なAIのふしぎ','対話・記憶・数学の発想','証明・計算・問いの設計'][level-1]}</h2>
@@ -49,11 +52,12 @@ function lesson(u){
  const n=units.indexOf(u),a=read(u),done=a.done,correct=score(u,a.answers),next=units[n+1],amount=u.paras.map(x=>x[0]).join(' ').split(/\s+/).length
  const weak=[...new Set(u.qs.flatMap((q,j)=>q.answer===a.answers[j]?[]:[j+1]))]
  const title=`<strong>${u.title}</strong><h1 lang="en">${u.en}</h1>`
- const heading=done && u.summary ? `<details class="digest" ${u.level>1?"open":""}><summary>${title}<span class="toggle"><span class="closed">日本語の要約を読む</span><span class="opened">要約を閉じる</span></span></summary><p><strong>要旨</strong>　${u.summary}</p></details>` : title
+ const digest=done && u.summary ? `<details class="digest" open><summary>${title}<span class="toggle">英文の要旨<span class="closed">表示</span><span class="opened">閉じる</span></span></summary><p>${u.summary}</p></details>` : ''
  const vocab=`<h3>重要表現</h3>${u.words.map(v=>'<div>'+v+'</div>').join('')}`
  $('app').innerHTML=`<div class="row"><a href="#level${u.level}">AI編の一覧へ</a><small>Level ${u.level}　 /　 第${u.index+1}題　 /　 ${amount} words</small></div>
  ${done?`<div class="panel result"><div class="row"><strong>${correct*20} / 100 点　${correct}問正解</strong><button id="retry">もう一度解く</button></div>初回 ${a.history[0]*20}点　最高 ${Math.max(...a.history)*20}点　${a.history.length}回挑戦<div>${weak.length?'復習する設問　'+weak.map(j=>'<a style="color:white" href="#q'+j+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">問'+j+'</a>').join('　'):'全問正解です。本文の要点を一文で言ってみましょう。'}</div></div>`:''}
- <div class="layout"><article class="${done?'':'reading'}">${heading}
+ ${digest}
+ <div class="layout"><article class="${done?'':'reading'}">${digest?'':title}
  ${done?spark(u):'<p class="translation">'+hook(u)+'</p>'}
  ${done?'<h3>英文と全文和訳</h3>'+grammarSwitch():''}
  ${u.paras.map(([en,ja],j)=>`<p class="eng" lang="en"><span>${num(j)}</span>${paragraphs[j]}</p>${done?'<p class="translation">'+ja+'</p>'+grammarNote(u.key,j):''}`).join('')}
