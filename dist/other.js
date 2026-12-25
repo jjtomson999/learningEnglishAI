@@ -1,4 +1,4 @@
-const course={id:'ai',name:'AIと人間の知能',levels:[ai1,advanced.slice(0,5),advanced.slice(5)]}
+const course={id:'ai',name:'AIと人間の知能',levels:[ai1,advanced.slice(0,10),advanced.slice(10),ai4]}
 const units=course.levels.flatMap((group,k)=>group.map((u,index)=>({...u,level:k+1,index})))
 const hook=u=>u.hook||sparks[u.key][0]
 const $=id=>document.getElementById(id),num=n=>String(n+1).padStart(2,'0')
@@ -13,14 +13,14 @@ function save(u){try{localStorage.setItem(key(u),JSON.stringify(read(u)))}catch{
 function score(u,a){return u.qs.reduce((t,q,j)=>t+Number(a[j]===q.answer),0)}
 function home(level){
  const complete=units.filter(u=>read(u).history.length).length
- $('app').innerHTML=`<div class="row"><div><div class="subject">AI</div><h1>${course.name}</h1></div><div class="progress"><small>学習済み　${complete} / ${units.length} 題</small><progress max="20" value="${complete}"></progress></div></div>
+ $('app').innerHTML=`<div class="row"><div><div class="subject">AI</div><h1>${course.name}</h1></div><div class="progress"><small>学習済み　${complete} / ${units.length} 題</small><progress max="30" value="${complete}"></progress></div></div>
  <a class="filmLink" href="ai-course.html"><img src="ai01.jpg" alt=""><div><small>AI基礎講座　全11回・各約1分</small><h2>AIとは何か？　人間とどう違う？</h2>数当てゲームから、AIが数学の証明に挑む仕組みまで。<b>授業を見る →</b></div></a>
  <a href="ai-course.html#11">第11回　AIに「短くして」と頼んだら、オチが消えた →</a>
  <a class="filmLink" href="standard.html" style="background:#173449"><img src="math01.jpg?v=2" alt=""><div><small>AI標準講座　全10回・日本語動画</small><h2>数学で読み解くAI</h2>理系大学１年程度。連立方程式・階数から、数学の探索・証明・評価へ。<b>標準講座を見る →</b></div></a>
  <h2>英文読解</h2><div class="sub">1題につき英文1本と4択5問。採点後に要旨・全文和訳・文法解説を読めます。</div>
  <div class="levels">${course.levels.map((l,n)=>`<a class="${level===n+1?'level':'soon'}" href="#level${n+1}">Level ${n+1}　${l.length}題</a>`).join('')}</div>
  ${level===1?intro():''}
- <h2>${['身近なAIのふしぎ','対話・記憶・数学の発想','証明・計算・問いの設計'][level-1]}</h2>
+ <h2>${['身近なAIのふしぎ','対話・記憶・数学の発想','証明・計算・問いの設計','意識・責任・AIの未来'][level-1]}</h2>
  <div class="tiles">${units.filter(u=>u.level===level).map((u,n)=>{
  const a=read(u),count=Object.keys(a.answers).length
  return `<a class="tile" href="#${u.key}"><span class="number">${num(n)}</span><div><small>${u.tag}</small><b>${u.title}</b><em lang="en">${u.en}</em><small>${hook(u)}</small></div><div class="tag">${a.done?score(u,a.answers)+' / 5 正解':count?'途中 '+count+'/5':'未着手'}</div></a>`
@@ -89,6 +89,6 @@ function lesson(u){
  }
  }
 }
-function render(){const u=units.find(x=>x.key===location.hash.slice(1));if(u)lesson(u);else home(({level2:2,level3:3})[location.hash.slice(1)]||1);scrollTo(0,0)}
-$('reset').onclick=()=>{if(!confirm('AI編の20題の解答と成績を消しますか？大学別読解と単語の記録は残ります。'))return;for(const u of units){delete cache[u.key];try{localStorage.removeItem(key(u))}catch{warn()}}render()}
+function render(){const u=units.find(x=>x.key===location.hash.slice(1));if(u)lesson(u);else home(({level2:2,level3:3,level4:4})[location.hash.slice(1)]||1);scrollTo(0,0)}
+$('reset').onclick=()=>{if(!confirm('AI編の30題の解答と成績を消しますか？大学別読解と単語の記録は残ります。'))return;for(const u of units){delete cache[u.key];try{localStorage.removeItem(key(u))}catch{warn()}}render()}
 addEventListener('hashchange',render);render()

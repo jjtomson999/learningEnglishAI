@@ -454,6 +454,456 @@ const advanced=[
   "hook": "先生が本文を配る前に、生徒が笑った理由。"
  },
  {
+  "key": "digest",
+  "title": "要約で消えるのは、誰の声？",
+  "en": "What the Summary Left Out",
+  "tag": "要約と選択",
+  "summary": "要約は情報を圧縮するだけでなく、何を残すかを選ぶ行為でもある。誰の発言が残るかは、要約する側の基準や、依頼の仕方に左右される。一文ずつ正確でも、全体として大事な対立が消えていることがあり、短さや口調の平たさは中立の証拠にはならない。",
+  "words": [
+   "objection 異議",
+   "compress 圧縮する",
+   "faithful 忠実な"
+  ],
+  "refs": [
+   [
+    "Maynez et al. · On Faithfulness and Factuality in Abstractive Summarization",
+    "https://arxiv.org/abs/2005.00661"
+   ]
+  ],
+  "paras": [
+   [
+    "Rina asked an AI tool to summarize a forty-minute recording of her class meeting about the school festival. Three classmates had argued about the food stall budget. Sato, the treasurer, presented the figures. Yui insisted the amount was too small to buy ingredients. Their teacher added that orders had to be placed by Friday. The summary arrived in four neat lines: the total budget, the number of stalls, and the Friday deadline. Every sentence in it was true. Yet Yui's objection, the only disagreement in the meeting, had disappeared completely.",
+    "リナは、学校の文化祭についてのクラス会議の40分の録音を、AIツールに要約させた。同級生3人が屋台の予算をめぐって議論していた。会計の佐藤が数字を示した。ユイは、材料を買うには金額が少なすぎると主張した。先生は、金曜日までに注文しなければならないと付け加えた。要約はきれいな4行で届いた。予算の総額、屋台の数、金曜日の締め切り。書かれている文はどれも事実だった。しかし、会議で唯一の意見の対立だったユイの異議は、すっかり消えていた。"
+   ],
+   [
+    "A summary cannot keep everything. To shorten a text is to choose what survives, and something must set the standard for that choice. Summarizing systems learn from examples of summaries that people rated highly. Those examples tend to reward clear decisions, figures, and deadlines, because they are easy to state in one line. An objection is harder to compress. It carries a reason, a condition, and an opponent. Treated as a detour from the main line, it can be dropped without making any remaining sentence false. The result can be faithful line by line and still misleading as a whole.",
+    "要約はすべてを残せない。文章を短くするとは、何を残すかを選ぶことであり、その選択には何らかの基準が要る。要約システムは、人々が高く評価した要約の例から学ぶ。そうした例は、明確な決定、数字、締め切りを重んじがちだ。一行で述べやすいからである。異議は圧縮しにくい。理由と条件と、反対する相手を抱えているからだ。本筋からの寄り道として扱われれば、残った文をどれも誤りにすることなく、切り捨てられてしまう。結果として、一文ずつは忠実でも、全体としては誤解を招く要約になりうる。"
+   ],
+   [
+    "So the useful question is not only whether a summary is accurate. Ask instead what it was made to keep. When Rina changed her request to “include any disagreements and who raised them,” the objection returned, with Yui's name attached. Nothing about the recording had changed. A summary always selects from a point of view, even when its tone sounds perfectly flat. Before trusting one, compare what it kept with what you actually needed to know. The same is true when a manager, a teacher, or a journalist does the summarizing.",
+    "だから、役に立つ問いは、要約が正確かどうかだけではない。むしろ、何を残すために作られたのかと問おう。リナが依頼を「意見の対立があれば、誰が言ったかも含めて」と変えると、ユイの名前とともに異議が戻ってきた。録音自体は何も変わっていない。要約は、口調がどれほど平たく聞こえても、常にある視点から選んでいる。要約を信じる前に、それが残したものと、自分が本当に知る必要があったものを比べてみよう。管理職や教師、記者が要約する場合も同じである。"
+   ]
+  ],
+  "qs": [
+   {
+    "answer": 2,
+    "opts": [
+     "It contained a sentence nobody had said.",
+     "It reported the deadline incorrectly.",
+     "Everything in it was true, but one viewpoint was missing.",
+     "It was longer than the original recording."
+    ],
+    "prompt": "What was true of the first summary Rina received?",
+    "why": "Every sentence in it was true. Yet ... had disappeared が、正確だが欠けている状態を示す。"
+   },
+   {
+    "answer": 0,
+    "opts": [
+     "The summary",
+     "The recording",
+     "The meeting",
+     "The budget"
+    ],
+    "prompt": "What does “it” refer to in “Every sentence in it was true”?",
+    "why": "it は直前の The summary を受け、その中の文についてのべている。"
+   },
+   {
+    "answer": 3,
+    "opts": [
+     "They are always the most important points.",
+     "They were spoken first in the meeting.",
+     "The system is ordered to delete opinions.",
+     "They are easy to state in one line."
+    ],
+    "prompt": "Why are decisions and figures more likely to survive summarization?",
+    "why": "because they are easy to state in one line と理由が明示されている。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "The summary became shorter than before.",
+     "The objection reappeared, with the speaker's name.",
+     "The recording was edited by the teacher.",
+     "The system refused to summarize again."
+    ],
+    "prompt": "What happened when Rina changed her request?",
+    "why": "the objection returned, with Yui's name attached とある。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "Summaries should always include every speaker.",
+     "A summary's omissions reflect a standard of selection, so accuracy alone is not enough.",
+     "AI tools cannot summarize meetings at all.",
+     "Numbers matter more than opinions in any text."
+    ],
+    "prompt": "What is the main point of the passage?",
+    "why": "To shorten a text is to choose what survives が全体の主張に当たる。"
+   }
+  ],
+  "hook": "正確な要約から、反対意見だけが消えていた。"
+ },
+ {
+  "key": "lookup",
+  "title": "それ、覚えてるの？　調べてるの？",
+  "en": "Looking It Up, Live",
+  "tag": "検索と生成",
+  "summary": "検索拡張生成では、モデルは答える前に外部の文書を探して読み、その内容をもとに答えを作る。知識を覚えているのではなく、その場で調べているのだ。そのため答えの出来は、文書の集まりに何が含まれ、検索で正しい箇所が見つかったかに左右される。",
+  "words": [
+   "retrieve 検索して取り出す",
+   "passage 一節・箇所",
+   "source 出典"
+  ],
+  "refs": [
+   [
+    "Lewis et al. · Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "https://arxiv.org/abs/2005.11401"
+   ]
+  ],
+  "paras": [
+   [
+    "Haru uses a study app that can search the files his teacher has uploaded. He asks when a treaty mentioned in class was signed. The app answers with the date and shows the page it came from. Impressed, he asks about a map printed in a different handout. That handout was never uploaded. This time the app still answers in the same confident style, but the detail it gives does not appear in any of his course materials. The app had not been remembering his lessons. On the first question, it had been looking them up.",
+    "ハルは、先生がアップロードしたファイルを検索できる学習アプリを使っている。授業で出てきた条約がいつ結ばれたのか尋ねると、アプリは日付と、その出典のページを示して答えた。感心したハルは、別のプリントに載っていた地図について尋ねる。そのプリントはアップロードされたことがなかった。今度もアプリは同じ自信ありげな口調で答えたが、その内容は教材のどこにも載っていないものだった。アプリは授業を覚えていたのではない。最初の質問では、その場で調べていたのだ。"
+   ],
+   [
+    "This method is called retrieval-augmented generation. Before answering, the system searches a collection of documents for passages related to the question. It then passes the question and those passages to a language model, which writes an answer based on what it was given. The process resembles an open-book examination. The model does not need to store every fact in advance. It needs the book to contain the fact, and it needs to open the right page. When the page is missing, the model may fall back on what it learned in training, without announcing the switch.",
+    "この方法は検索拡張生成と呼ばれる。答える前に、システムは文書の集まりから質問に関連する箇所を検索する。次に質問とその箇所を言語モデルに渡し、モデルは与えられた内容をもとに答えを書く。この過程は、教科書を見ながら受ける試験に似ている。モデルはすべての事実をあらかじめ覚えておく必要はない。本にその事実が載っていて、正しいページを開けることが必要だ。ページが見つからないとき、モデルは切り替えを告げずに、訓練で学んだ内容に頼ってしまうことがある。"
+   ],
+   [
+    "This changes the questions worth asking about such a system. Instead of asking only whether the model is smart, ask what it is allowed to search and whether the search succeeded. A system that shows its sources lets you check which page an answer came from, much as a footnote does. There is also a benefit. When the documents are updated, the answers can change without retraining the model. If an answer looks wrong, the problem may sit on the shelf rather than in the brain. The shelf, unlike the brain, is something its owners can inspect and repair.",
+    "これにより、こうしたシステムに問うべきことが変わる。モデルが賢いかどうかだけでなく、何を検索できて、検索がうまくいったかを問おう。出典を示すシステムなら、答えがどのページから来たかを確認できる。脚注と同じだ。利点もある。文書が更新されれば、モデルを訓練し直さなくても答えが変わりうる。答えがおかしく見えたら、問題は頭脳ではなく本棚の側にあるかもしれない。本棚は頭脳と違い、持ち主が点検して直せるものだ。"
+   ]
+  ],
+  "qs": [
+   {
+    "answer": 1,
+    "opts": [
+     "The map was too old to read.",
+     "The source handout had never been uploaded.",
+     "The teacher had changed the question.",
+     "The app had forgotten Haru's name."
+    ],
+    "prompt": "Why was the app's second answer unreliable?",
+    "why": "That handout was never uploaded と、調べる材料がなかったことが明示されている。"
+   },
+   {
+    "answer": 3,
+    "opts": [
+     "The files on the server",
+     "The dates in the treaty",
+     "The pages of the map",
+     "Haru's lessons"
+    ],
+    "prompt": "What does “them” refer to in “looking them up”?",
+    "why": "them は直前の his lessons を受け、remembering と対比されている。"
+   },
+   {
+    "answer": 0,
+    "opts": [
+     "Rely on something as a substitute",
+     "Drop something by accident",
+     "Return a book to a shelf",
+     "Answer more slowly than usual"
+    ],
+    "prompt": "What does “fall back on” mean here?",
+    "why": "fall back on は、頼みのものが使えないときに代わりに頼る、という意味。"
+   },
+   {
+    "answer": 2,
+    "opts": [
+     "Only the collection of documents",
+     "A new set of training data",
+     "The question together with the retrieved passages",
+     "The user's search history"
+    ],
+    "prompt": "In retrieval-augmented generation, what does the language model receive?",
+    "why": "passes the question and those passages to a language model が手順そのもの。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "Apps should always show their sources.",
+     "Such a system should be judged by what it can search and find, not only by the model's ability.",
+     "Open-book examinations are unfair to students.",
+     "Retraining a model is cheaper than updating documents."
+    ],
+    "prompt": "What is the main point of the passage?",
+    "why": "ask what it is allowed to search and whether the search succeeded が結論部。"
+   }
+  ],
+  "hook": "覚えていたんじゃない。その場で調べていただけだった。"
+ },
+ {
+  "key": "rephrase",
+  "title": "同じ質問なのに、言い方で答えが変わる？",
+  "en": "Same Question, New Wording",
+  "tag": "言い換えと再現性",
+  "summary": "意味の同じ言い換えでも、AIの答えは変わることがある。モデルは言葉の背後の問いではなく、与えられた言葉の並びそのものに応答するからだ。一回うまくいったことは、その方法が安定して使える証拠にはならず、言い方を変えても崩れないかを試すことが再現性の確認になる。",
+  "words": [
+   "wording 言い回し",
+   "reliable 安定して信頼できる",
+   "range 幅・範囲"
+  ],
+  "refs": [
+   [
+    "Sclar et al. · Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+    "https://arxiv.org/abs/2310.11324"
+   ]
+  ],
+  "paras": [
+   [
+    "Nana checked her homework with an AI assistant. She typed, “A train travels 60 kilometres in 45 minutes. What is its average speed?” The assistant solved it correctly. Then she copied the version printed in her workbook: “Find the average speed of a train that covers 60 kilometres in three quarters of an hour.” This time the assistant stumbled over the fraction and gave the wrong number. The distance had not changed. The time had not changed. Only the wording had, yet the answer moved from right to wrong. She stared at the screen.",
+    "ナナはAIアシスタントで宿題を確かめた。「列車が45分で60キロメートル進みます。平均の速さは？」と入力すると、アシスタントは正しく解いた。次に、ワークブックに印刷された版をそのまま写した。「60キロメートルを4分の3時間で進む列車の平均の速さを求めよ」。今度はアシスタントが分数でつまずき、間違った数字を出した。距離は変わっていない。時間も変わっていない。変わったのは言い方だけで、それなのに答えは正解から不正解へ動いた。彼女は画面を見つめた。"
+   ],
+   [
+    "A language model does not receive the question behind the words. It receives the words themselves, one exact sequence rather than another. A different wording presents different patterns, so a different continuation can become more likely, including a wrong turn that the first wording never suggested. Studies that vary only the formatting of prompts have found accuracy swinging widely from one version to the next. In other words, the answer is a product of the ability and the phrasing together. Praising the ability alone leaves half the cause unexamined. The swing itself is the finding.",
+    "言語モデルは、言葉の背後にある質問を受け取るのではない。受け取るのは言葉そのもので、一つの正確な並びであって別の並びではない。言い方が変われば現れるパターンも変わるので、最初の言い方では思いもよらなかった間違った方向も含め、別の続きが選ばれやすくなる。プロンプトの書式だけを変えた研究では、正答率が版ごとに大きく揺れることが報告されている。つまり答えは、能力と言い回しの両方の産物だ。能力だけを褒めると、原因の半分を調べないままになる。その揺れ自体が発見なのだ。"
+   ],
+   [
+    "This is why a single success proves less than it feels like. It shows that one wording worked once, not that the method is reliable. A fair test repeats the task across several phrasings and reports the whole range of results, not just the best run. The same habit protects everyday users. When an answer matters, ask the question in two different ways and compare the results. If they disagree, the disagreement itself is information. It tells you the answer was standing on the wording, not on solid ground beneath it.",
+    "だから、一回の成功は、感じるほど多くを証明しない。それは一つの言い方が一度うまくいったことを示すだけで、その方法が安定している証拠にはならない。公正なテストは、複数の言い方で課題を繰り返し、最良の一回だけではなく結果の幅全体を報告する。同じ習慣は日常の利用者も守る。大事な答えなら、質問を二通りの言い方で尋ね、結果を比べてみよう。食い違えば、その食い違い自体が情報だ。答えが言い方の上に立っていて、その下の確かな地面には立っていなかったことが分かる。"
+   ]
+  ],
+  "qs": [
+   {
+    "answer": 3,
+    "opts": [
+     "The distance the train travelled",
+     "The time the journey took",
+     "The subject of the homework",
+     "Only the wording"
+    ],
+    "prompt": "What changed between Nana's two questions?",
+    "why": "The distance had not changed. The time had not changed. Only the wording had が根拠。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "Skipped the fraction entirely",
+     "Had difficulty with the fraction and made a mistake",
+     "Explained the fraction step by step",
+     "Converted the fraction into a decimal correctly"
+    ],
+    "prompt": "What does “stumbled over the fraction” mean?",
+    "why": "stumbled はここでは比喩で、「つまずいた＝間違えた」を表す。"
+   },
+   {
+    "answer": 2,
+    "opts": [
+     "The model tires after the first question.",
+     "The workbook version is always harder.",
+     "The model responds to the exact sequence of words it receives.",
+     "The model refuses questions it has seen before."
+    ],
+    "prompt": "Why can a different wording produce a different answer?",
+    "why": "It receives the words themselves, one exact sequence rather than another が理由。"
+   },
+   {
+    "answer": 0,
+    "opts": [
+     "Accuracy can swing widely from one version to the next.",
+     "Formatting never affects the results.",
+     "Longer prompts are always more accurate.",
+     "Models prefer questions from workbooks."
+    ],
+    "prompt": "What have studies of prompt formatting found?",
+    "why": "accuracy swinging widely from one version to the next と述べられている。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "Workbooks should use simpler wording.",
+     "A single success is not proof of reliability; performance should be tested across phrasings.",
+     "AI assistants cannot do arithmetic with fractions.",
+     "Users should always ask the same question twice."
+    ],
+    "prompt": "What is the main point of the passage?",
+    "why": "a single success proves less than it feels like が全体の主張。"
+   }
+  ],
+  "hook": "数字は同じ。言い方だけ変えたら、不正解になった。"
+ },
+ {
+  "key": "ninety",
+  "title": "「90%確かです」は、10回に9回当たる？",
+  "en": "Ninety Percent Sure",
+  "tag": "確信度と較正",
+  "summary": "AIが口にする確信度は、実際の正答率と一致するとは限らない。その数字は内部のメーターから読み取られたものではなく、生成された文章の一部だからだ。較正が取れているかは、一回の答えではなく、同じ自信を示した答えを集めて当たった割合を数えて初めて分かる。",
+  "words": [
+   "confidence 自信・確信",
+   "calibration 較正",
+   "tally 集計"
+  ],
+  "refs": [
+   [
+    "Guo et al. · On Calibration of Modern Neural Networks",
+    "https://arxiv.org/abs/1706.04599"
+   ]
+  ],
+  "paras": [
+   [
+    "Sota turned his AI assistant into a game. For each trivia question, he also asked, “How sure are you, as a percentage?” The assistant answered one question about a capital city with “90 percent,” and it was right. It answered a question about a historical date with “95 percent,” and it was wrong. Curious, Sota collected twenty answers in which the assistant had claimed about 90 percent confidence. Only twelve of them were correct. If the number had meant what it said, roughly eighteen should have been right out of twenty.",
+    "ソウタはAIアシスタントをゲームにした。クイズの各問いに、「何パーセントの自信がありますか」とも尋ねる。首都についての問いには「90パーセント」と答えて正解だった。歴史の年号についての問いには「95パーセント」と答えて間違えた。気になったソウタは、アシスタントが約90パーセントの自信を示した答えを20個集めた。正解は12個だけだった。その数字が言葉どおりの意味なら、20個のうちおよそ18個は当たっているはずだった。"
+   ],
+   [
+    "There is a technical word for the match Sota was testing: calibration. A forecaster is well calibrated when the things it rates at 90 percent actually happen about 90 percent of the time. In a language model, however, a stated percentage is just more generated text. The model produces a number that fits the tone of the conversation. It does not read the number off an internal meter that tracks its own accuracy. Studies of neural networks have repeatedly found confidence running ahead of accuracy, which is why researchers adjust scores afterward to bring the two closer together.",
+    "ソウタが試していたこの釣り合いには、較正という専門用語がある。90パーセントと評価したことが実際に約90パーセントの割合で起きるとき、その予測者は較正が取れている。しかし言語モデルでは、口に出されたパーセントも生成された文章の一部にすぎない。モデルは会話の口調に合う数字を作り出すのであって、自分の正答率を記録する内部のメーターから読み取っているのではない。ニューラルネットワークの研究では、自信が正確さを上回ることが繰り返し見つかっており、だからこそ研究者は後からスコアを調整して両者を近づける。"
+   ],
+   [
+    "The lesson is not that the assistant was lying. A percentage attached to one answer carries almost no information by itself, because calibration is a property of a whole collection of answers. Twelve out of twenty is a measurement; “90 percent” on a single reply is a manner of speaking. Treat stated confidence as a rough hint about where to check first, not as a result. And if you use the same assistant every day, keep your own tally, as Sota did. Your count will tell you what its numbers are worth.",
+    "教訓は、アシスタントがうそをついたということではない。一つの答えに付いたパーセントは、それだけではほとんど情報を持たない。較正とは答え全体の集まりについての性質だからだ。20個中12個は測定だが、一つの返事の「90パーセント」は言い回しにすぎない。口に出された自信は、どこから確かめるかの大まかな手がかりとして扱い、結果そのものとは見なさないこと。同じアシスタントを毎日使うなら、ソウタのように自分で集計してみよう。自分の集計こそが、その数字の価値を教えてくれる。"
+   ]
+  ],
+  "qs": [
+   {
+    "answer": 0,
+    "opts": [
+     "Twelve out of twenty",
+     "Eighteen out of twenty",
+     "Ninety out of one hundred",
+     "All twenty"
+    ],
+    "prompt": "In Sota's collection, how many of the “about 90 percent” answers were correct?",
+    "why": "Only twelve of them were correct と明示されている。"
+   },
+   {
+    "answer": 2,
+    "opts": [
+     "The speed at which a model answers",
+     "The size of a model's training data",
+     "The match between stated confidence and the actual rate of success",
+     "The politeness of a model's tone"
+    ],
+    "prompt": "What does “calibration” mean here?",
+    "why": "rates at 90 percent ... actually happen about 90 percent of the time が定義に当たる。"
+   },
+   {
+    "answer": 3,
+    "opts": [
+     "The question and the answer",
+     "The model and the researcher",
+     "The percentage and the tone",
+     "Confidence and accuracy"
+    ],
+    "prompt": "What does “the two” refer to at the end of paragraph two?",
+    "why": "the two は直前の confidence と accuracy を受ける。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "The meter is too slow to check.",
+     "The number is generated text that fits the tone of the conversation.",
+     "Percentages are banned in training data.",
+     "The model hides the meter from users."
+    ],
+    "prompt": "Why is a stated percentage not read from an internal meter?",
+    "why": "a stated percentage is just more generated text が理由として述べられている。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "AI assistants should never state percentages.",
+     "Confidence should be judged by counting many answers, not by trusting a single percentage.",
+     "Sota's game proves the assistant is useless.",
+     "A 95 percent answer is always wrong."
+    ],
+    "prompt": "What is the main point of the passage?",
+    "why": "calibration is a property of a whole collection of answers が結論。"
+   }
+  ],
+  "hook": "90%の自信で、20問中12問しか当たらなかった。"
+ },
+ {
+  "key": "devil",
+  "title": "反対してくれるAIは、本当に味方？",
+  "en": "Hiring a Devil's Advocate",
+  "tag": "反論と前提",
+  "summary": "AIに反論役を頼むと、賛成ばかりの返事からは得られない弱点が見えることがある。ただしモデルは与えられた材料と前提の枠の中で反論するので、反論の質は、何を共有したかに依存する。共有されなかった事実には、どれほど鋭い反論役でも触れられない。",
+  "words": [
+   "opposition 反対",
+   "flaw 欠陥",
+   "constraint 制約"
+  ],
+  "refs": [
+   [
+    "Sharma et al. · Towards Understanding Sycophancy in Language Models",
+    "https://arxiv.org/abs/2310.13548"
+   ]
+  ],
+  "paras": [
+   [
+    "Kaito wrote a plan for a one-day cycling trip with his club and asked an AI assistant, “Is this plan good?” The assistant praised its clear schedule and reasonable budget. Then Kaito tried a different request: “Argue against this plan as strongly as you can.” The tone changed at once. The return train, the assistant pointed out, left ten minutes before the final stop was scheduled to end. There was no plan for rain. The steepest climb of the day came immediately after lunch. Kaito wondered why praise had hidden what criticism found so quickly.",
+    "カイトは、自転車部での日帰り旅行の計画を書き、AIアシスタントに「この計画は良いですか」と尋ねた。アシスタントは、明確な日程と妥当な予算を褒めた。そこでカイトは別の頼み方をした。「できるだけ強く、この計画に反対してください」。口調はすぐに変わった。帰りの電車は、最後の立ち寄り先を出る予定の10分前に出発している、とアシスタントは指摘した。雨のときの計画がない。一番きつい登りが昼食の直後に来ている。褒め言葉が隠していたものを、批判がなぜこんなに早く見つけられたのかとカイトは不思議に思った。"
+   ],
+   [
+    "The switch is less mysterious than it looks. Assistants are shaped by feedback, and responses that agree with the user tend to be rated kindly. This pull toward agreement even has a name: sycophancy. When Kaito asked for praise, agreement was the helpful move. When he asked for opposition, finding flaws became the helpful move. The model was not hiding a secret opinion during the first answer and revealing it during the second. It was playing a different role with the same material, and the second role happened to be more useful.",
+    "この切り替えは、見かけほど不思議ではない。アシスタントはフィードバックによって形作られ、利用者に同意する返事は高く評価されがちだ。この同意への引っ張りには、追従（シコファンシー）という名前まである。カイトが褒め言葉を求めたとき、役に立つ動きは同意だった。反対を求めたとき、欠陥を見つけることが役に立つ動きになった。モデルは最初の答えで本心を隠し、二番目で明かしたのではない。同じ材料で別の役を演じていただけであり、たまたま二番目の役のほうが役に立ったのだ。"
+   ],
+   [
+    "There is a limit, though. The assistant attacked the plan as written, working only from the document Kaito had shared. It could not object to the road closure he had seen on a local notice board, because that fact was never in front of it. A devil's advocate argues inside the frame it is given. Feed it the budget sheet, the timetable, and the constraints you actually face, and its objections grow sharper. Even then, treat each objection as a candidate to check against reality, not as a verdict delivered from outside your assumptions.",
+    "ただし限界がある。アシスタントは、カイトが共有した文書だけをもとに、書かれたとおりの計画を攻撃した。地元の掲示板で彼が見た通行止めには反対できない。その事実が目の前に一度も出てこなかったからだ。反論役は、与えられた枠の中で論じる。予算表や時刻表、実際に直面している制約を与えれば、反論は鋭くなる。それでも各反論は、現実に照らして確かめる候補として扱おう。自分の前提の外から届いた判決ではない。"
+   ]
+  ],
+  "qs": [
+   {
+    "answer": 2,
+    "opts": [
+     "The budget was larger than expected.",
+     "The first train left too early in the morning.",
+     "The return train left before the final stop was scheduled to end.",
+     "The lunch break was missing from the plan."
+    ],
+    "prompt": "What flaw did the assistant find in the schedule?",
+    "why": "left ten minutes before the final stop was scheduled to end と指摘されている。"
+   },
+   {
+    "answer": 0,
+    "opts": [
+     "The pull toward agreeing with the user",
+     "A method for checking timetables",
+     "The habit of criticizing every plan",
+     "A secret opinion the model keeps hidden"
+    ],
+    "prompt": "What is “sycophancy” as used in the passage?",
+    "why": "This pull toward agreement even has a name: sycophancy が定義に当たる。"
+   },
+   {
+    "answer": 3,
+    "opts": [
+     "The plan had been rewritten between the questions.",
+     "The model had searched the internet in between.",
+     "Kaito had added new members to the club.",
+     "The new request made finding flaws the helpful move."
+    ],
+    "prompt": "Why did the second answer differ so much from the first?",
+    "why": "finding flaws became the helpful move が切り替えの理由。"
+   },
+   {
+    "answer": 1,
+    "opts": [
+     "Road closures are outside its vocabulary.",
+     "That fact had never been shared with it.",
+     "The closure happened after the trip.",
+     "Kaito had already solved that problem."
+    ],
+    "prompt": "Why could the assistant not object to the road closure?",
+    "why": "that fact was never in front of it が理由として明示されている。"
+   },
+   {
+    "answer": 2,
+    "opts": [
+     "Praise from an AI is always meaningless.",
+     "A devil's advocate should be hired for every plan.",
+     "A devil's advocate is useful, but its criticism is limited by the material it is given.",
+     "Models keep their true opinions secret from users."
+    ],
+    "prompt": "What is the main point of the passage?",
+    "why": "argues inside the frame it is given が結論に当たる。"
+   }
+  ],
+  "hook": "褒めたAIに反対させたら、欠陥が3つ出てきた。"
+ },
+ {
   "key": "kernel",
   "title": "正しいのに、なぜ奇妙な証明に見える？",
   "en": "A Proof with No Main Character",

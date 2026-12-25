@@ -510,7 +510,177 @@ const notesByLesson={
    "It is by attending to what the writer had no particular intention of telling us that",
    "It is ... that で by attending to ... という手段を強調する。attend to は「注意を向ける」。後半の did intend の did は意図したことを対照的に強調する。"
   ]
+ ],
+ "digest": [
+ [
+  "受動態・助動詞",
+  "orders had to be placed by Friday",
+  "had to be placed は「されなければならない」。注文する側ではなく、注文される物 orders が主語になっている。"
+ ],
+ [
+  "不定詞・間接疑問",
+  "To shorten a text is to choose what survives",
+  "To shorten a text が主語の不定詞句。what survives は「何が生き残るか」で、choose の目的語になっている。"
+ ],
+ [
+  "譲歩の副詞節",
+  "even when its tone sounds perfectly flat",
+  "even when は「〜の場合でさえ」。口調が平たく聞こえるときでも、という譲歩を表し、後ろの主張を強める。"
  ]
+],
+ "lookup": [
+ [
+  "過去完了進行形",
+  "it had been looking them up",
+  "had been looking は、その時点まで続いていた動作を表す。「覚えていたのではなく調べていた」という対比の軸になる。"
+ ],
+ [
+  "関係代名詞",
+  "which writes an answer based on what it was given",
+  "which は language model を受けて説明を続ける。based on what it was given の what は「与えられたもの」。"
+ ],
+ [
+  "比較表現",
+  "much as a footnote does",
+  "much as は「ちょうど〜のように」。does は lets you check の繰り返しを避ける代動詞。"
+ ]
+],
+ "rephrase": [
+ [
+  "過去完了形",
+  "The distance had not changed",
+  "had not changed は、答えが出た時点より前から変わっていないことを示す過去完了。3つの文の並列が対比を作る。"
+ ],
+ [
+  "関係代名詞",
+  "a wrong turn that the first wording never suggested",
+  "that は wrong turn を説明する。suggested の目的語に当たる語が that として前に出ている。"
+ ],
+ [
+  "条件節",
+  "If they disagree, the disagreement itself is information",
+  "If 節は一般的な条件を表す。itself は「そのもの」という強調の用法で、disagreement を受ける。"
+ ]
+],
+ "ninety": [
+ [
+  "仮定法過去完了",
+  "If the number had meant what it said",
+  "had meant は、実際とは逆の仮定を表す。数字が言葉どおりの意味を持っていたなら、という反事実の条件節。"
+ ],
+ [
+  "関係代名詞",
+  "a number that fits the tone of the conversation",
+  "that は number を説明する主格の関係代名詞。fits の主語は that（＝number）。"
+ ],
+ [
+  "命令文",
+  "Treat stated confidence as a rough hint",
+  "Treat A as B は「AをBとして扱え」。主語のない命令文で、読者への直接の助言になっている。"
+ ]
+],
+ "devil": [
+ [
+  "挿入句",
+  "the assistant pointed out",
+  "pointed out は文中に挿入され、「アシスタントが指摘したところでは」と出典を示す。主文は The return train left ... の側。"
+ ],
+ [
+  "関係代名詞",
+  "responses that agree with the user",
+  "that は responses を説明する主格の関係代名詞。agree with は「〜に同意する」。"
+ ],
+ [
+  "命令文・関係詞の省略",
+  "the constraints you actually face",
+  "Feed で始まる命令文の一部。constraints you actually face では、目的格の関係代名詞 that が省略されている。"
+ ]
+],
+ "inner": [
+ [
+  "関係代名詞what",
+  "exactly what a system trained on human stories about fear might even be expected to say",
+  "what は先行詞を含む関係代名詞で「〜するもの（こと）」。trained 以下は system を修飾する過去分詞句。"
+ ],
+ [
+  "動名詞の主語",
+  "producing the outward signs of an inner state is precisely what such a system has been trained to do",
+  "producing から state までが主語となり、動詞は単数扱いの is。長い主語でも動詞との呼応は変わらない。"
+ ],
+ [
+  "条件節とtreat A as B",
+  "If we treat a genuinely conscious system as a mere tool, we may commit a serious moral wrong.",
+  "treat A as B は「AをBとして扱う」。if節で一般的な条件を置き、主節に may で可能性を示す。"
+ ]
+],
+ "fault": [
+ [
+  "関係代名詞（前置詞＋which）",
+  "the bank chose the threshold below which applications are refused",
+  "below which の which は threshold を受け、前置詞 below と結びつく。「その基準値を下回ると申請が拒否される」という構造。"
+ ],
+ [
+  "仮定法（as if）",
+  "Responsibility is often treated as if it were a physical object",
+  "as if の後ろは仮定法過去 were。実際には物理的な物ではない、という前提を含んで比喩を進める。"
+ ],
+ [
+  "not A but B構文",
+  "blame is not a label but a demand addressed to someone who can respond",
+  "「ラベルではなく、応答できる相手への要求だ」と対比する構文。addressed は demand を修飾する過去分詞。"
+ ]
+],
+ "target": [
+ [
+  "関係副詞where",
+  "a small lagoon where three targets stood close together",
+  "where は lagoon を先行詞とする関係副詞で、場所を表す。「三つの標的が密集して立つ入り江」という構造。"
+ ],
+ [
+  "too〜to構文",
+  "Those extra conditions felt too obvious to write down.",
+  "「当然すぎて書き留めるまでもなかった」。felt の補語として obvious が来て、to 以下が程度の結果を示す。"
+ ],
+ [
+  "tend toと関係代名詞what",
+  "A measure that becomes a target tends to stop measuring what it was chosen to represent.",
+  "that becomes a target が measure を修飾する。tend to は「〜しがちである」、what は先行詞を含む関係代名詞。"
+ ]
+],
+ "craft": [
+ [
+  "仮定法過去完了",
+  "If the machine had confused two similar conditions, where in this text would the mistake be hiding?",
+  "had confused は起きていない事態の仮定、主節は would。実際には起きていない状況を想定して問う形。"
+ ],
+ [
+  "関係副詞where",
+  "the rare case where the machine is confidently wrong",
+  "where は case を先行詞とする関係副詞で「その場合には」。場所ではなく場合を表す用法。"
+ ],
+ [
+  "the way 〜（〜するのと同じやり方で）",
+  "rotate unaided work the way airlines require pilots to fly manually",
+  "the way は方法・様態を表す。require 人 to do（人に〜するよう求める）の形も含む文。"
+ ]
+],
+ "leak": [
+ [
+  "名詞節の主語（what節）",
+  "What has changed is the guarantee that it has never seen the questions.",
+  "What has changed が主語の名詞節で「変わったのは〜だ」。that 以下は guarantee の内容を示す同格節。"
+ ],
+ [
+  "whether節",
+  "it does not report whether they were recalled or derived",
+  "whether は「〜かどうか」を導く。recalled（思い出された）と derived（導き出された）の対比が節の中にある。"
+ ],
+ [
+  "関係代名詞which",
+  "the relationship changes underneath the number, which stays exactly the same",
+  "which は number を受け、「その数字はまったく同じままなのに」という対比を添える。"
+ ]
+]
 }
 function grammarNote(id,n){
  const [category,phrase,explanation]=notesByLesson[id][n]
